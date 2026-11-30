@@ -10,7 +10,7 @@
         "source": "git-subdir",
         "url": "https://github.com/fivetaku/gptaku_plugins.git",
         "path": "plugins/gptaku-core",
-        "ref": "gptaku-core--v0.3.0"
+        "ref": "gptaku-core--v0.3.1"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -62,7 +62,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/insane-search.git",
-        "ref": "v0.18.0"
+        "ref": "v0.18.1"
       },
       "policy": {
         "installation": "AVAILABLE",
