@@ -269,6 +269,17 @@ class RoutesTest(unittest.TestCase):
                                  env=_env(GPTAKU_CORE_PLUGIN_DIRS=""))
             self.assertEqual(out.stdout.strip(), "None", out.stderr)
 
+    def test_router_ignores_code_mode_poll_event(self):
+        router = os.path.join(CORE, "hooks", "router.py")
+        for source, expect_route in (("poll_event", False), ("user", True), (None, True)):
+            payload = {"prompt": "레딧에서 글 찾아줘"}
+            if source is not None:
+                payload["source"] = source
+            out = subprocess.run([sys.executable, "-B", router], input=json.dumps(payload),
+                                 capture_output=True, text=True, env=_env())
+            self.assertEqual(out.returncode, 0, out.stderr)
+            self.assertEqual(bool(out.stdout.strip()), expect_route, source)
+
     def test_hooks_emit_valid_json_when_on(self):
         for hook, stdin, key in (("router.py", '{"prompt":"레딧에서 글 찾아줘"}', "UserPromptSubmit"),
                                  ("session_rule.py", "{}", "SessionStart")):

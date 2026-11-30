@@ -11,7 +11,12 @@ from routes import load_routes, match, codex_install
 if os.environ.get("GPTAKU_ROUTER") == "off":
     sys.exit(0)
 try:
-    prompt = json.load(sys.stdin).get("prompt", "")
+    payload = json.load(sys.stdin)
+    # Code Mode poll output arrives as UserPromptSubmit with source="poll_event";
+    # it is tool output, not a user request, so never route it to a skill.
+    if payload.get("source") == "poll_event":
+        sys.exit(0)
+    prompt = payload.get("prompt", "")
 except Exception:
     sys.exit(0)
 r = match(prompt, load_routes())

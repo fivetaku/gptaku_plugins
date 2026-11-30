@@ -1,5 +1,10 @@
 # Changelog
 
+## [0.3.1] - 2026-11-30
+
+### Fixed
+- Code Mode가 폴링 결과를 `UserPromptSubmit`(`source: "poll_event"`)으로 넣을 때 라우터가 그 출력을 사용자 요청으로 보고 스킬을 지목하던 문제. 이 입력은 건너뛴다. `user`나 `source`가 없는 기존 입력은 그대로 라우팅한다.
+
 ## [0.3.0] - 2026-11-23
 
 ### Added
