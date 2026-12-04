@@ -6,11 +6,11 @@ English | [한국어](README.ko.md) | [中文](README.zh.md) | [日本語](READM
 
 **Stop explaining what you want — let Claude Code do it.**
 
-21 plugins that search blocked sites, rip design systems from any URL,
+22 plugins that search blocked sites, rip design systems from any URL,
 review your code, and turn rough ideas into PRDs — all inside Claude Code.
 
 <p>
-  <a href="#-all-plugins-by-category"><img src="https://img.shields.io/badge/plugins-21-6E56CF" alt="21 plugins"></a>
+  <a href="#-all-plugins-by-category"><img src="https://img.shields.io/badge/plugins-22-6E56CF" alt="22 plugins"></a>
   <a href="https://docs.anthropic.com/en/docs/claude-code"><img src="https://img.shields.io/badge/platform-Claude_Code-D97757?logo=claude" alt="Claude Code"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3FB950" alt="MIT"></a>
   <a href="https://github.com/fivetaku/insane-search/stargazers"><img src="https://img.shields.io/github/stars/fivetaku/insane-search?style=flat&color=F0B72F" alt="stars"></a>
@@ -145,6 +145,10 @@ A 7-phase pipeline: it scopes the question, spawns specialized research agents, 
   <td><code>golla-jev</code></td>
 </tr>
 <tr>
+  <td>You want to hand tasks to your Pickle assistant from Claude Code, from filling in the details to checking the result</td>
+  <td><code>oheasy</code></td>
+</tr>
+<tr>
   <td>A large build that should be split across workers</td>
   <td><code>pumasi</code> or <code>kkirikkiri</code></td>
 </tr>
@@ -204,6 +208,10 @@ Most plugins need only a running Claude Code session — **no additional API key
 <tr>
   <td width="25%"><strong>TypeSafe API key</strong></td>
   <td><code>golla-jev</code> (only to run the drafted Jev questions or the bundled benchmark; designs need no key)</td>
+</tr>
+<tr>
+  <td width="25%"><strong>Pickle account login</strong></td>
+  <td><code>oheasy</code> (Kakao or SMS sign-in, just a browser click; unofficial integration, mind Pickle's terms)</td>
 </tr>
 </table>
 
@@ -302,6 +310,10 @@ All plugins are open source. Every submodule README lists its exact command boun
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/gaseo">gaseo</a></strong></td>
   <td>Send the Claude Code session you're in to Paseo (<code>/gaseo</code>).</td>
+</tr>
+<tr>
+  <td width="25%"><strong><a href="https://github.com/fivetaku/oheasy">oheasy</a></strong></td>
+  <td>Oheasy — Claude interviews you for the missing details, sends the task to your Pickle assistant, and shows replies and approval requests in a messenger-style pane (<code>/oheasy</code>).</td>
 </tr>
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/tikeytaka">tikeytaka</a></strong></td>

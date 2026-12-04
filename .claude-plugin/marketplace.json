@@ -323,6 +323,19 @@
         "orchestration",
         "korean"
       ]
+    },
+    {
+      "name": "oheasy",
+      "description": "오이지 — use your Pickle AI assistant from Claude Code: Claude interviews you for the missing details, sends the task to Pickle, and keeps replies and approval requests in a messenger-style pane (/oheasy).",
+      "source": "./plugins/oheasy",
+      "category": "productivity",
+      "tags": [
+        "pickle",
+        "assistant",
+        "agent",
+        "mod",
+        "korean"
+      ]
     }
   ]
 }

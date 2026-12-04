@@ -7,10 +7,10 @@
 **やりたいことを説明するのはもう終わり — Claude Code に丸ごとやらせましょう。**
 
 ブロックされたサイトを突破し、あらゆる URL からデザインシステムを抜き取り、
-コードをレビューし、ざっくりしたアイデアを PRD に変える — それを全部 Claude Code の中でやる 21 個のプラグインです。
+コードをレビューし、ざっくりしたアイデアを PRD に変える — それを全部 Claude Code の中でやる 22 個のプラグインです。
 
 <p>
-  <a href="#-全プラグイン一覧カテゴリ別"><img src="https://img.shields.io/badge/plugins-21-6E56CF" alt="21個のプラグイン"></a>
+  <a href="#-全プラグイン一覧カテゴリ別"><img src="https://img.shields.io/badge/plugins-22-6E56CF" alt="22個のプラグイン"></a>
   <a href="https://docs.anthropic.com/en/docs/claude-code"><img src="https://img.shields.io/badge/platform-Claude_Code-D97757?logo=claude" alt="Claude Code"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3FB950" alt="MIT"></a>
   <a href="https://github.com/fivetaku/insane-search/stargazers"><img src="https://img.shields.io/github/stars/fivetaku/insane-search?style=flat&color=F0B72F" alt="stars"></a>
@@ -145,6 +145,10 @@ WAF、403、CAPTCHA、ログイン壁にぶつかった? パブリック API リ
   <td><code>golla-jev</code></td>
 </tr>
 <tr>
+  <td>Pickle アシスタントに任せる仕事を、条件の整理から結果の確認まで Claude Code で済ませたいとき</td>
+  <td><code>oheasy</code></td>
+</tr>
+<tr>
   <td>複数のワーカーに分割すべき大規模なビルド</td>
   <td><code>pumasi</code> または <code>kkirikkiri</code></td>
 </tr>
@@ -200,6 +204,10 @@ WAF、403、CAPTCHA、ログイン壁にぶつかった? パブリック API リ
 <tr>
   <td width="25%"><strong>TypeSafe API キー</strong></td>
   <td><code>golla-jev</code>（設計した Jev の質問や同梱ベンチマークを実際に動かすときだけ。設計案だけならキー不要）</td>
+</tr>
+<tr>
+  <td width="25%"><strong>Pickle アカウントのログイン</strong></td>
+  <td><code>oheasy</code>（Kakao または SMS ログイン、ブラウザでクリックするだけ。非公式連携のため Pickle の規約に注意）</td>
 </tr>
 </table>
 
@@ -298,6 +306,10 @@ WAF、403、CAPTCHA、ログイン壁にぶつかった? パブリック API リ
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/gaseo">gaseo</a></strong></td>
   <td>いま話している Claude Code セッションを Paseo へ送る (<code>/gaseo</code>).</td>
+</tr>
+<tr>
+  <td width="25%"><strong><a href="https://github.com/fivetaku/oheasy">oheasy</a></strong></td>
+  <td>Oheasy — 足りない条件を Claude が短くヒアリングして Pickle アシスタントに依頼し、返信と確認リクエストをメッセンジャー風パネルに表示（<code>/oheasy</code>）。</td>
 </tr>
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/tikeytaka">tikeytaka</a></strong></td>

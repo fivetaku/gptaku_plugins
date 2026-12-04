@@ -6,11 +6,11 @@
 
 **别再费口舌解释你想要什么——让 Claude Code 直接搞定。**
 
-21 个插件：搜索被封锁的网站、从任意 URL 扒下设计系统、
+22 个插件：搜索被封锁的网站、从任意 URL 扒下设计系统、
 审查你的代码、把粗糙的想法变成 PRD——全部在 Claude Code 里完成。
 
 <p>
-  <a href="#-全部插件按分类"><img src="https://img.shields.io/badge/plugins-21-6E56CF" alt="21 个插件"></a>
+  <a href="#-全部插件按分类"><img src="https://img.shields.io/badge/plugins-22-6E56CF" alt="22 个插件"></a>
   <a href="https://docs.anthropic.com/en/docs/claude-code"><img src="https://img.shields.io/badge/platform-Claude_Code-D97757?logo=claude" alt="Claude Code"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3FB950" alt="MIT"></a>
   <a href="https://github.com/fivetaku/insane-search/stargazers"><img src="https://img.shields.io/github/stars/fivetaku/insane-search?style=flat&color=F0B72F" alt="stars"></a>
@@ -145,6 +145,10 @@ codex plugin add insane-search@gptaku-plugins
   <td><code>golla-jev</code></td>
 </tr>
 <tr>
+  <td>想在 Claude Code 里把事情交给 Pickle 助理，从补全细节到确认结果一站完成时</td>
+  <td><code>oheasy</code></td>
+</tr>
+<tr>
   <td>一个该拆给多个工人并行的大型构建</td>
   <td><code>pumasi</code> 或 <code>kkirikkiri</code></td>
 </tr>
@@ -200,6 +204,10 @@ codex plugin add insane-search@gptaku-plugins
 <tr>
   <td width="25%"><strong>TypeSafe API 密钥</strong></td>
   <td><code>golla-jev</code>（仅在实际运行设计好的 Jev 问题或附带基准测试时需要；只要设计案不需要密钥）</td>
+</tr>
+<tr>
+  <td width="25%"><strong>Pickle 账号登录</strong></td>
+  <td><code>oheasy</code>（Kakao 或短信登录，只需在浏览器点一下；非官方集成，请注意 Pickle 条款）</td>
 </tr>
 </table>
 
@@ -298,6 +306,10 @@ codex plugin add insane-search@gptaku-plugins
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/gaseo">gaseo</a></strong></td>
   <td>把你正在聊的 Claude Code 会话送进 Paseo (<code>/gaseo</code>).</td>
+</tr>
+<tr>
+  <td width="25%"><strong><a href="https://github.com/fivetaku/oheasy">oheasy</a></strong></td>
+  <td>Oheasy — Claude 先简短询问补全缺失的条件，再把任务交给你的 Pickle 助理，并用聊天式面板展示回复和确认请求（<code>/oheasy</code>）。</td>
 </tr>
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/tikeytaka">tikeytaka</a></strong></td>

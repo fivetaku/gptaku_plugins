@@ -6,11 +6,11 @@
 
 **Deja de explicar lo que quieres — que Claude Code lo haga.**
 
-21 plugins que buscan en sitios bloqueados, extraen sistemas de diseño de cualquier URL,
+22 plugins que buscan en sitios bloqueados, extraen sistemas de diseño de cualquier URL,
 revisan tu código y convierten ideas en bruto en PRDs — todo dentro de Claude Code.
 
 <p>
-  <a href="#-todos-los-plugins-por-categoría"><img src="https://img.shields.io/badge/plugins-21-6E56CF" alt="21 plugins"></a>
+  <a href="#-todos-los-plugins-por-categoría"><img src="https://img.shields.io/badge/plugins-22-6E56CF" alt="22 plugins"></a>
   <a href="https://docs.anthropic.com/en/docs/claude-code"><img src="https://img.shields.io/badge/platform-Claude_Code-D97757?logo=claude" alt="Claude Code"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3FB950" alt="MIT"></a>
   <a href="https://github.com/fivetaku/insane-search/stargazers"><img src="https://img.shields.io/github/stars/fivetaku/insane-search?style=flat&color=F0B72F" alt="stars"></a>
@@ -145,6 +145,10 @@ Un pipeline de 7 fases: delimita la pregunta, despliega agentes de investigació
   <td><code>golla-jev</code></td>
 </tr>
 <tr>
+  <td>Quieres encargar tareas a tu asistente Pickle desde Claude Code, desde completar los detalles hasta revisar el resultado</td>
+  <td><code>oheasy</code></td>
+</tr>
+<tr>
   <td>Un desarrollo grande que conviene repartir entre varios workers</td>
   <td><code>pumasi</code> o <code>kkirikkiri</code></td>
 </tr>
@@ -200,6 +204,10 @@ La mayoría de los plugins solo necesitan una sesión de Claude Code en marcha �
 <tr>
   <td width="25%"><strong>Clave de API de TypeSafe</strong></td>
   <td><code>golla-jev</code> (solo para ejecutar las preguntas Jev diseñadas o el benchmark incluido; el diseño no necesita clave)</td>
+</tr>
+<tr>
+  <td width="25%"><strong>Inicio de sesión en Pickle</strong></td>
+  <td><code>oheasy</code> (inicio con Kakao o SMS, solo un clic en el navegador; integración no oficial, ten en cuenta los términos de Pickle)</td>
 </tr>
 </table>
 
@@ -298,6 +306,10 @@ Todos los plugins son de código abierto. El README de cada submódulo detalla s
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/gaseo">gaseo</a></strong></td>
   <td>Manda a Paseo la sesión de Claude Code en la que estás (<code>/gaseo</code>).</td>
+</tr>
+<tr>
+  <td width="25%"><strong><a href="https://github.com/fivetaku/oheasy">oheasy</a></strong></td>
+  <td>Oheasy — Claude te pregunta brevemente los detalles que faltan, envía la tarea a tu asistente Pickle y muestra respuestas y solicitudes de aprobación en un panel tipo mensajero (<code>/oheasy</code>).</td>
 </tr>
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/tikeytaka">tikeytaka</a></strong></td>

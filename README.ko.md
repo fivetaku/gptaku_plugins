@@ -6,10 +6,10 @@
 
 **원하는 걸 구구절절 설명하지 마세요 — Claude Code에게 직접 시키세요.**
 
-차단된 웹페이지 검색, 어떤 URL에서든 디자인 시스템 추출, 강력한 코드 리뷰, 대략적인 아이디어를 PRD로 자동 변환까지 — 이 모든 것을 Claude Code 안에서 해결하는 21개의 플러그인.
+차단된 웹페이지 검색, 어떤 URL에서든 디자인 시스템 추출, 강력한 코드 리뷰, 대략적인 아이디어를 PRD로 자동 변환까지 — 이 모든 것을 Claude Code 안에서 해결하는 22개의 플러그인.
 
 <p>
-  <a href="#-플러그인-카테고리-일람"><img src="https://img.shields.io/badge/plugins-21-6E56CF" alt="21 plugins"></a>
+  <a href="#-플러그인-카테고리-일람"><img src="https://img.shields.io/badge/plugins-22-6E56CF" alt="22 plugins"></a>
   <a href="https://docs.anthropic.com/en/docs/claude-code"><img src="https://img.shields.io/badge/platform-Claude_Code-D97757?logo=claude" alt="Claude Code"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3FB950" alt="MIT"></a>
   <a href="https://github.com/fivetaku/insane-search/stargazers"><img src="https://img.shields.io/github/stars/fivetaku/insane-search?style=flat&color=F0B72F" alt="stars"></a>
@@ -144,6 +144,10 @@ WAF, 403, CAPTCHA, 로그인 장벽에 막히면 공개 API 리더, 신디케이
   <td><code>golla-jev</code></td>
 </tr>
 <tr>
+  <td>피클(Pickle) 비서에게 맡길 일을 조건 정리부터 결과 확인까지 Claude Code에서 하고 싶을 때</td>
+  <td><code>oheasy</code></td>
+</tr>
+<tr>
   <td>대규모 개발 작업을 여러 워커로 나누어 동시 실행하고 싶을 때</td>
   <td><code>pumasi</code> 또는 <code>kkirikkiri</code></td>
 </tr>
@@ -199,6 +203,10 @@ WAF, 403, CAPTCHA, 로그인 장벽에 막히면 공개 API 리더, 신디케이
 <tr>
   <td width="25%"><strong>TypeSafe API 키</strong></td>
   <td><code>golla-jev</code> (설계한 Jev 질문이나 동봉 벤치를 실제로 돌릴 때만. 설계안만 받는 데는 키 불필요)</td>
+</tr>
+<tr>
+  <td width="25%"><strong>피클 계정 로그인</strong></td>
+  <td><code>oheasy</code> (카카오 또는 문자 로그인, 브라우저 클릭만. 비공식 연동이라 피클 약관 주의)</td>
 </tr>
 </table>
 
@@ -297,6 +305,10 @@ WAF, 403, CAPTCHA, 로그인 장벽에 막히면 공개 API 리더, 신디케이
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/gaseo">gaseo</a></strong></td>
   <td>지금 대화 중인 Claude Code 세션을 Paseo로 보낸다 (<code>/gaseo</code>).</td>
+</tr>
+<tr>
+  <td width="25%"><strong><a href="https://github.com/fivetaku/oheasy">oheasy</a></strong></td>
+  <td>오이지 — 피클(Pickle)에게 맡길 일을 Claude가 짧게 인터뷰해 정리해 보내고, 답과 확인 요청을 메신저 패널로 보여 준다 (<code>/oheasy</code>).</td>
 </tr>
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/tikeytaka">tikeytaka</a></strong></td>
