@@ -62,7 +62,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/insane-search.git",
-        "ref": "v0.19.0"
+        "ref": "v0.19.1"
       },
       "policy": {
         "installation": "AVAILABLE",
