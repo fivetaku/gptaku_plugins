@@ -156,6 +156,22 @@ class DeployTests(unittest.TestCase):
         self.assertIn("[readback]", out)
         self.assertNotRegex(out, r"\b(stale|missing|invalid)\b")
 
+    def test_apply_keep_old_cache_leaves_previous_version(self):
+        def fake_git(market, *args, **kw):
+            if args[0] in ("pull", "submodule"):
+                return subprocess.CompletedProcess(args, 0, "", "")
+            return subprocess.run(["git", "-C", str(market), *args], capture_output=True, text=True)
+
+        with patch.object(deploy, "git", side_effect=fake_git):
+            rc, out, err = self.run_main("demo", "1.1.0", "--apply", "--keep-old-cache")
+        self.assertEqual(rc, 0, out + err)
+        self.assertEqual(sorted(p.name for p in (self.cache / "demo").iterdir()), ["1.0.0", "1.1.0"])
+        backups = list((self.home / ".claude/plugins/.deploy-backups").iterdir())
+        self.assertTrue((backups[0] / "cache/1.0.0/README.md").exists())
+        entry = json.loads(self.installed.read_text())["plugins"][f"demo@{MARKET}"][0]
+        self.assertEqual(entry["installPath"], str(self.cache / "demo/1.1.0"))
+        self.assertNotRegex(out, r"\b(stale|missing|invalid)\b")
+
     def test_apply_adds_missing_enable_but_keeps_false(self):
         write_json(self.settings, {"enabledPlugins": {}})
         rc, *_ = self.run_main("demo", "1.1.0", "--apply", "--no-pull")

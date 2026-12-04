@@ -111,7 +111,7 @@ def installed_entry(installed, plugin):
 
 # ───────────────────────────────────────────────────────────── plan
 
-def build_plan(paths, plugin, version, pull=True):
+def build_plan(paths, plugin, version, pull=True, keep_old=False):
     """단계별 {step, action, src, dst, will_change}. 아무것도 바꾸지 않는다."""
     src = paths.market / "plugins" / plugin
     dst = paths.cache_root / plugin / version
@@ -131,7 +131,10 @@ def build_plan(paths, plugin, version, pull=True):
         add(4, "git pull", str(paths.market), None, True)
         add(4, f"git submodule update --init plugins/{plugin}", str(paths.market), str(src), True)
     add(4, f"마켓 plugin.json 버전 확인 (현재 {mv}, 기대 {version})", str(src), None, False)
-    if existing:
+    if existing and keep_old:
+        add(5, f"기존 캐시 백업(복사)·유지: {', '.join(existing)} — 열린 세션 보호, 재시작 뒤 정리",
+            str(paths.cache_root / plugin), "<backup>/cache/", False)
+    elif existing:
         add(5, f"기존 캐시 백업·제거: {', '.join(existing)}",
             str(paths.cache_root / plugin), "<backup>/cache/", True)
     add(5, "cp -R src/. staging/ → .git 제거 → 캐시로 이동", str(src), str(dst), True)
@@ -220,7 +223,7 @@ def diff_check(src, dst):
         raise DeployError(f"diff -rq 불일치(rc={r.returncode}):\n{r.stdout}{r.stderr}".rstrip())
 
 
-def apply(paths, plugin, version, pull=True, log=print):
+def apply(paths, plugin, version, pull=True, log=print, keep_old=False):
     src = paths.market / "plugins" / plugin
     dst = paths.cache_root / plugin / version
     key = f"{plugin}@{MARKET}"
@@ -248,8 +251,15 @@ def apply(paths, plugin, version, pull=True, log=print):
         cache_dir = paths.cache_root / plugin
         if cache_dir.is_dir():
             for old in sorted(p for p in cache_dir.iterdir() if p.is_dir()):
-                shutil.move(str(old), str(bdir / "cache" / old.name))
-                log(f"[5] 기존 캐시 {old.name} → 백업으로 이동")
+                if old.name == dst.name:
+                    shutil.move(str(old), str(bdir / "cache" / old.name))
+                    log(f"[5] 같은 버전 캐시 {old.name} → 백업으로 이동(새로 만든다)")
+                elif keep_old:
+                    shutil.copytree(str(old), str(bdir / "cache" / old.name), symlinks=True)
+                    log(f"[5] 기존 캐시 {old.name} → 백업에 복사, 제자리 유지(재시작 뒤 정리)")
+                else:
+                    shutil.move(str(old), str(bdir / "cache" / old.name))
+                    log(f"[5] 기존 캐시 {old.name} → 백업으로 이동")
         cache_dir.mkdir(parents=True, exist_ok=True)
         staging = Path(tempfile.mkdtemp(prefix=f"{plugin}-staging-", dir=cache_dir.parent))
         try:
@@ -312,6 +322,8 @@ def main(argv=None):
     ap.add_argument("--home", default=os.environ.get("HOME"))
     ap.add_argument("--market-root")
     ap.add_argument("--no-pull", action="store_true")
+    ap.add_argument("--keep-old-cache", action="store_true",
+                    help="이전 버전 캐시를 지우지 않고 남김(열린 세션이 그 경로를 쓰므로 재시작 뒤 정리)")
     ap.add_argument("--json", action="store_true", dest="as_json")
     a = ap.parse_args(argv)
 
@@ -329,7 +341,7 @@ def main(argv=None):
     pull = not a.no_pull
 
     try:
-        plan, problems = build_plan(paths, a.plugin, a.version, pull=pull)
+        plan, problems = build_plan(paths, a.plugin, a.version, pull=pull, keep_old=a.keep_old_cache)
     except DeployError as e:
         print(f"계획 실패: {e}", file=sys.stderr)
         return 1
@@ -348,7 +360,7 @@ def main(argv=None):
 
     log = (lambda m: print(m, file=sys.stderr)) if a.as_json else print
     try:
-        bdir = apply(paths, a.plugin, a.version, pull=pull, log=log)
+        bdir = apply(paths, a.plugin, a.version, pull=pull, log=log, keep_old=a.keep_old_cache)
     except DeployError as e:
         print(f"배포 실패: {e}", file=sys.stderr)
         return 1
