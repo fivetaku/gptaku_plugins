@@ -205,7 +205,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/goaljaby.git",
-        "ref": "v0.10.0"
+        "ref": "v0.11.0"
       },
       "policy": {
         "installation": "AVAILABLE",
