@@ -44,5 +44,9 @@ jobs:
       - name: Verify gptaku_doctor axis judgments (fault injection)
         run: python3 tools/test_gptaku_doctor.py
 
+      # 배포 도구는 임시 HOME 픽스처로만 돈다 (네트워크 단계는 모의).
+      - name: Verify plugin_deploy plan/backup/readback (temp HOME fixtures)
+        run: python3 tools/test_plugin_deploy.py -v
+
       - name: Verify release change isolation (disposable repositories)
         run: python3 tools/test_plugin_release.py -v
