@@ -112,8 +112,11 @@ python3 "$ROOT/tools/gptaku_doctor.py" "$PLUGIN" --all
 ```
 
 Check enablement, cache versions, hidden manifest, version metadata, marketplace
-revision/content, hook files, and release identity. Report `unverified` as
-unverified, not as passed or absent. Exercise the changed command or hook in a
+revision/content, hook files, and release identity. Each axis reports one of
+`aligned`, `stale` (version, SHA, or content mismatch), `missing` (entry or file
+absent), `invalid` (unparsable or malformed), or `unverified`. `stale`,
+`missing`, and `invalid` carry a one-line fix and make the exit code 1. Report
+`unverified` as unverified, not as passed or absent. Exercise the changed command or hook in a
 fresh Claude Code session before reporting the installation as operational.
 
 ## 8. Activate the installed version

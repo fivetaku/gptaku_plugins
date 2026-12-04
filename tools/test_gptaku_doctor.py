@@ -6,7 +6,8 @@
 건드리지 않는다 — HOME, 개발 리포(GPTAKU_DEV_ROOT), gh(PATH 선두의 가짜 실행파일)
 셋 모두 픽스처로 바꿔 끼우므로 7축 전부가 네트워크 없이 검증된다.
 
-clean 케이스가 전 축 ok여야 오탐 없음도 함께 보장된다.
+clean 케이스가 전 축 aligned여야 오탐 없음도 함께 보장된다.
+status 5분류(aligned/stale/missing/invalid/unverified) 매핑도 여기서 고정한다.
 
 사용: python3 tools/test_gptaku_doctor.py
 """
@@ -32,26 +33,32 @@ FAKE_SHA_A = "a" * 40
 FAKE_SHA_B = "b" * 40
 
 # (플러그인, 기대 축, 기대 status) — 주입한 고장이 이 축에서 이 status로 잡혀야 한다
+# 실패 계열(stale/missing/invalid)과 정리 처방이 붙는 aligned는 fix 문자열이 있어야 한다
 EXPECTATIONS = [
-    ("clean",           None,     None),        # 전 축 ok (오탐 없음)
-    ("no-enable",       "enable", "fail"),
-    ("stale-cache",     "캐시",   "warn"),
-    ("no-cache",        "캐시",   "fail"),
-    ("dotfile-trap",    "닷파일", "fail"),
-    ("ver-mismatch",    "버전",   "fail"),
-    ("market-drift",    "마켓",   "fail"),
-    ("content-drift",   "SHA",    "fail"),
-    ("same-sha-drift",  "내용",   "fail"),
-    ("sha-only",        "SHA",    "warn"),
-    ("hook-missing",    "훅",     "fail"),
-    ("hook-empty",      "훅",     "fail"),
-    ("not-installed",   "등록",   "fail"),
-    ("path-missing",    "경로",   "fail"),      # installPath가 캐시 밖을 가리킴
-    ("dev-drift",       "개발리포", "warn"),    # 개발 리포 버전 앞섬 (env 격리된 DEV_ROOT)
-    ("hook-unbraced",   "훅",     "fail"),      # $CLAUDE_PLUGIN_ROOT (중괄호 없음) 참조 미존재
-    ("content-noise",   "SHA",    "warn"),      # __pycache__/.DS_Store만 다름 → 오탐 금지
-    ("release-missing", "릴리즈", "fail"),      # 가짜 gh가 이 리포만 404
+    ("clean",           None,     None),        # 전 축 aligned (오탐 없음)
+    ("no-enable",       "enable", "missing"),
+    ("stale-cache",     "캐시",   "aligned"),   # 구버전 잔존은 정리 처방만 (실패 아님)
+    ("no-cache",        "캐시",   "missing"),
+    ("dotfile-trap",    "닷파일", "missing"),
+    ("ver-mismatch",    "버전",   "stale"),
+    ("bad-manifest",    "버전",   "invalid"),   # 캐시 plugin.json 파싱 불가
+    ("market-drift",    "마켓",   "stale"),
+    ("content-drift",   "SHA",    "stale"),
+    ("same-sha-drift",  "내용",   "stale"),
+    ("sha-only",        "SHA",    "aligned"),   # 내용 동일, 메타데이터만 낡음 (실패 아님)
+    ("hook-missing",    "훅",     "missing"),
+    ("hook-empty",      "훅",     "invalid"),
+    ("hook-unparsable", "훅",     "invalid"),   # hooks.json 문법 오류
+    ("not-installed",   "등록",   "missing"),
+    ("path-missing",    "경로",   "missing"),   # installPath가 캐시 밖을 가리킴
+    ("dev-drift",       "개발리포", "aligned"), # 개발 리포 버전 앞섬 (env 격리된 DEV_ROOT)
+    ("hook-unbraced",   "훅",     "missing"),   # $CLAUDE_PLUGIN_ROOT (중괄호 없음) 참조 미존재
+    ("content-noise",   "SHA",    "aligned"),   # __pycache__/.DS_Store만 다름 → 오탐 금지
+    ("release-missing", "릴리즈", "missing"),   # 가짜 gh가 이 리포만 404
+    ("disabled-hook",   "훅",     "unverified"),  # 의도적 비활성 — 실패 아님
 ]
+# 처방 없이 통과해도 되는 기대 status (정보성)
+NO_FIX_OK = {"unverified"}
 
 
 def write_json(path, data):
@@ -134,6 +141,27 @@ def build_fixture(home):
     make_plugin_tree(mplug / "ver-mismatch", "ver-mismatch", "1.0.0")
     make_plugin_tree(cache / "ver-mismatch/1.0.0", "ver-mismatch", "0.5.0")
     register("ver-mismatch", "1.0.0")
+
+    # ── bad-manifest: 캐시 plugin.json이 깨진 JSON ──
+    make_plugin_tree(mplug / "bad-manifest", "bad-manifest", "1.0.0")
+    shutil.copytree(mplug / "bad-manifest", cache / "bad-manifest/1.0.0")
+    (cache / "bad-manifest/1.0.0/.claude-plugin/plugin.json").write_text("{broken")
+    register("bad-manifest", "1.0.0")
+
+    # ── hook-unparsable: hooks.json 문법 오류 ──
+    make_plugin_tree(mplug / "hook-unparsable", "hook-unparsable", "1.0.0")
+    (mplug / "hook-unparsable/hooks").mkdir()
+    (mplug / "hook-unparsable/hooks/hooks.json").write_text("{not json")
+    shutil.copytree(mplug / "hook-unparsable", cache / "hook-unparsable/1.0.0")
+    register("hook-unparsable", "1.0.0")
+
+    # ── disabled-hook: 훅 정상이나 enabledPlugins=false (의도적 비활성) ──
+    make_plugin_tree(mplug / "disabled-hook", "disabled-hook", "1.0.0",
+                     hooks="/hooks/scripts/go.sh")
+    (mplug / "disabled-hook/hooks/scripts").mkdir(parents=True, exist_ok=True)
+    (mplug / "disabled-hook/hooks/scripts/go.sh").write_text("#!/bin/bash\necho hi\n")
+    shutil.copytree(mplug / "disabled-hook", cache / "disabled-hook/1.0.0")
+    register("disabled-hook", "1.0.0", enable=False)
 
     # ── market-drift: 마켓 클론 버전이 설치본보다 앞섬 (Step 4/5 누락) ──
     make_plugin_tree(mplug / "market-drift", "market-drift", "2.0.0")
@@ -288,16 +316,43 @@ class ContentVerificationTests(unittest.TestCase):
     def test_same_sha_clean(self):
         rc, statuses = self.run_cli("clean")
         self.assertEqual(rc, 0)
-        self.assertEqual(statuses["내용"], "ok")
-        self.assertEqual(set(statuses.values()), {"ok"})
+        self.assertEqual(statuses["내용"], "aligned")
+        self.assertEqual(set(statuses.values()), {"aligned"})
+
+    def test_status_vocabulary_and_fix(self):
+        """모든 축이 5분류 중 하나이고, 실패 계열엔 처방 한 줄이 있다."""
+        result = subprocess.run([sys.executable, str(DOCTOR), "--network", "--json"],
+                                capture_output=True, text=True, env=self.env, timeout=60)
+        report = json.loads(result.stdout)
+        allowed = {"aligned", "stale", "missing", "invalid", "unverified"}
+        seen = set()
+        for name, checks in report.items():
+            for c in checks:
+                self.assertEqual(set(c), {"axis", "status", "message", "fix"})
+                self.assertIn(c["status"], allowed, f"{name}/{c['axis']}")
+                seen.add(c["status"])
+                if c["status"] in doctor.FAILING:
+                    fix = (c["fix"] or "").strip()
+                    self.assertTrue(fix, f"{name}/{c['axis']} 처방 없음")
+                    self.assertNotIn("\n", fix, f"{name}/{c['axis']} 처방이 한 줄 아님")
+        self.assertEqual(seen, allowed)
+        self.assertEqual(result.returncode, 1)
+
+    def test_only_failing_statuses_set_exit_code(self):
+        for name, expected in (("stale-cache", 0), ("sha-only", 0), ("dev-drift", 0),
+                               ("disabled-hook", 0), ("ver-mismatch", 1),
+                               ("no-cache", 1), ("hook-empty", 1)):
+            with self.subTest(name=name):
+                rc, _ = self.run_cli(name)
+                self.assertEqual(rc, expected)
 
     def test_same_sha_content_drift(self):
         rc, statuses = self.run_cli("same-sha-drift")
         self.assertEqual(rc, 1)
-        self.assertEqual(statuses["버전"], "ok")
-        self.assertEqual(statuses["마켓"], "ok")
-        self.assertEqual(statuses["SHA"], "ok")
-        self.assertEqual(statuses["내용"], "fail")
+        self.assertEqual(statuses["버전"], "aligned")
+        self.assertEqual(statuses["마켓"], "aligned")
+        self.assertEqual(statuses["SHA"], "aligned")
+        self.assertEqual(statuses["내용"], "stale")
 
     def test_text_cli_exit_codes(self):
         for name, expected in (("clean", 0), ("same-sha-drift", 1)):
@@ -315,14 +370,14 @@ class ContentVerificationTests(unittest.TestCase):
             self.addCleanup(path.unlink)
         rc, statuses = self.run_cli("clean")
         self.assertEqual(rc, 0)
-        self.assertEqual(statuses["내용"], "ok")
-        self.assertEqual(set(statuses.values()), {"ok"})
+        self.assertEqual(statuses["내용"], "aligned")
+        self.assertEqual(set(statuses.values()), {"aligned"})
 
-    def test_sha_only_stays_warning(self):
+    def test_sha_only_stays_non_failing(self):
         rc, statuses = self.run_cli("sha-only")
         self.assertEqual(rc, 0)
-        self.assertEqual(statuses["SHA"], "warn")
-        self.assertEqual(statuses["내용"], "ok")
+        self.assertEqual(statuses["SHA"], "aligned")
+        self.assertEqual(statuses["내용"], "aligned")
 
     def test_documented_runtime_directories_are_not_drift(self) -> None:
         paths = {
@@ -339,7 +394,7 @@ class ContentVerificationTests(unittest.TestCase):
                     (directory / "runtime.json").write_text("{}", encoding="utf-8")
                 rc, statuses = self.run_cli(name)
                 self.assertEqual(rc, 0)
-                self.assertEqual(statuses["내용"], "ok")
+                self.assertEqual(statuses["내용"], "aligned")
 
     def test_runtime_name_outside_allowed_location_is_drift(self) -> None:
         directory = self.cache / "insane-search/1.0.0/observations"
@@ -348,7 +403,7 @@ class ContentVerificationTests(unittest.TestCase):
         (directory / "unexpected.txt").write_text("unexpected", encoding="utf-8")
         rc, statuses = self.run_cli("insane-search")
         self.assertEqual(rc, 1)
-        self.assertEqual(statuses["내용"], "fail")
+        self.assertEqual(statuses["내용"], "stale")
 
     def test_shipped_observations_are_still_checked(self) -> None:
         relative = "skills/insane-search/observations"
@@ -360,7 +415,7 @@ class ContentVerificationTests(unittest.TestCase):
             (directory / "owned.txt").write_text(content, encoding="utf-8")
         rc, statuses = self.run_cli("insane-search")
         self.assertEqual(rc, 1)
-        self.assertEqual(statuses["내용"], "fail")
+        self.assertEqual(statuses["내용"], "stale")
 
     def test_runtime_artifacts_do_not_hide_source_drift(self) -> None:
         root = self.cache / "insane-search/1.0.0/skills/insane-search"
@@ -373,7 +428,7 @@ class ContentVerificationTests(unittest.TestCase):
         owned.write_text("changed", encoding="utf-8")
         rc, statuses = self.run_cli("insane-search")
         self.assertEqual(rc, 1)
-        self.assertEqual(statuses["내용"], "fail")
+        self.assertEqual(statuses["내용"], "stale")
 
     def test_runtime_named_regular_file_is_not_ignored(self) -> None:
         runtime = self.cache / "insane-search/1.0.0/skills/insane-search/observations"
@@ -381,16 +436,16 @@ class ContentVerificationTests(unittest.TestCase):
         self.addCleanup(runtime.unlink)
         rc, statuses = self.run_cli("insane-search")
         self.assertEqual(rc, 1)
-        self.assertEqual(statuses["내용"], "fail")
+        self.assertEqual(statuses["내용"], "stale")
 
     def assert_comparison_unverified(self):
-        for name, sha_status in (("clean", "ok"), ("sha-only", "warn")):
+        for name, sha_status in (("clean", "aligned"), ("sha-only", "unverified")):
             with self.subTest(name=name):
                 rc, statuses = self.run_cli(name)
                 self.assertEqual(rc, 0)
                 self.assertEqual(statuses["내용"], "unverified")
                 self.assertEqual(statuses["SHA"], sha_status)
-                self.assertNotIn("fail", statuses.values())
+                self.assertFalse(set(statuses.values()) & set(doctor.FAILING))
 
     def test_diff_error_is_not_drift(self):
         diff = self.home / "bin/diff"
@@ -409,7 +464,7 @@ class ContentVerificationTests(unittest.TestCase):
         self.assert_comparison_unverified()
 
     def test_diff_timeout_is_unverified(self):
-        for name, sha_status in (("clean", "ok"), ("sha-only", "warn")):
+        for name, sha_status in (("clean", "aligned"), ("sha-only", "unverified")):
             with self.subTest(name=name), patch.object(
                     doctor.subprocess, "run",
                     side_effect=subprocess.TimeoutExpired(["diff"], 30)) as run:
@@ -419,14 +474,14 @@ class ContentVerificationTests(unittest.TestCase):
                 self.assertEqual(run.call_args.kwargs["timeout"], 30)
                 self.assertEqual(statuses["내용"], "unverified")
                 self.assertEqual(statuses["SHA"], sha_status)
-                self.assertNotIn("fail", statuses.values())
+                self.assertFalse(set(statuses.values()) & set(doctor.FAILING))
 
     def test_content_checked_without_sha_metadata(self):
         for sub_shas in (None, {}):
             with self.subTest(sub_shas=sub_shas):
                 statuses = self.check_locally("same-sha-drift", sub_shas)
                 self.assertEqual(statuses["SHA"], "unverified")
-                self.assertEqual(statuses["내용"], "fail")
+                self.assertEqual(statuses["내용"], "stale")
 
 
 def main():
@@ -452,9 +507,9 @@ def main():
                 continue
             got = {c["axis"]: c["status"] for c in checks}
             if axis is None:
-                bad = {a: s for a, s in got.items() if s != "ok"}
+                bad = {a: s for a, s in got.items() if s != "aligned"}
                 if bad:
-                    failures.append(f"{name}: 전 축 ok여야 하는데 {bad} (오탐)")
+                    failures.append(f"{name}: 전 축 aligned여야 하는데 {bad} (오탐)")
                 else:
                     checked += 1
                 continue
@@ -465,10 +520,10 @@ def main():
             else:
                 checked += 1
                 fix = next((c["fix"] for c in checks if c["axis"] == axis), None)
-                if not fix:
+                if not fix and status not in NO_FIX_OK:
                     failures.append(f"{name}: {axis} {status}인데 처방 문자열 없음")
 
-        # fail이 있으면 exit 1 (CI 게이트로 쓸 수 있어야 한다)
+        # 실패 계열이 있으면 exit 1 (CI 게이트로 쓸 수 있어야 한다)
         if r.returncode != 1:
             failures.append(f"fail 케이스가 있는데 종료코드가 {r.returncode} (1이어야 함)")
 
