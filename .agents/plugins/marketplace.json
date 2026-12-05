@@ -75,7 +75,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/pumasi.git",
-        "ref": "v1.26.0"
+        "ref": "v1.26.1"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -114,7 +114,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/insane-review.git",
-        "ref": "v0.9.0"
+        "ref": "v0.9.1"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -140,7 +140,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/insane-loop.git",
-        "ref": "v0.5.1"
+        "ref": "v0.5.2"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -244,7 +244,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/kkirikkiri.git",
-        "ref": "v0.28.0"
+        "ref": "v0.28.1"
       },
       "policy": {
         "installation": "AVAILABLE",
