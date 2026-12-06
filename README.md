@@ -6,11 +6,11 @@ English | [한국어](README.ko.md) | [中文](README.zh.md) | [日本語](READM
 
 **Stop explaining what you want — let Claude Code do it.**
 
-22 plugins that search blocked sites, rip design systems from any URL,
+23 plugins that search blocked sites, rip design systems from any URL,
 review your code, and turn rough ideas into PRDs — all inside Claude Code.
 
 <p>
-  <a href="#-all-plugins-by-category"><img src="https://img.shields.io/badge/plugins-22-6E56CF" alt="22 plugins"></a>
+  <a href="#-all-plugins-by-category"><img src="https://img.shields.io/badge/plugins-23-6E56CF" alt="23 plugins"></a>
   <a href="https://docs.anthropic.com/en/docs/claude-code"><img src="https://img.shields.io/badge/platform-Claude_Code-D97757?logo=claude" alt="Claude Code"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3FB950" alt="MIT"></a>
   <a href="https://github.com/fivetaku/insane-search/stargazers"><img src="https://img.shields.io/github/stars/fivetaku/insane-search?style=flat&color=F0B72F" alt="stars"></a>
@@ -143,6 +143,10 @@ A 7-phase pipeline: it scopes the question, spawns specialized research agents, 
 <tr>
   <td>Work full of pick-one decisions you want to hand to Jev</td>
   <td><code>golla-jev</code></td>
+</tr>
+<tr>
+  <td>You want to move AI coding sessions scattered across Claude Code, Codex and Paseo into Ovis or Herdr and keep going</td>
+  <td><code>herdin</code></td>
 </tr>
 <tr>
   <td>You want to hand tasks to your Pickle assistant from Claude Code, from filling in the details to checking the result</td>
@@ -310,6 +314,10 @@ All plugins are open source. Every submodule README lists its exact command boun
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/gaseo">gaseo</a></strong></td>
   <td>Send the Claude Code session you're in to Paseo (<code>/gaseo</code>).</td>
+</tr>
+<tr>
+  <td width="25%"><strong><a href="https://github.com/fivetaku/herdin">herdin</a></strong></td>
+  <td>Move AI coding sessions from Claude Code, Codex, Paseo, OMO, Grok or agy into the Ovis app, the Herdr app or herdr and resume them there — the one you're in or many at once (<code>/herdin</code>).</td>
 </tr>
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/oheasy">oheasy</a></strong></td>

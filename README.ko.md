@@ -6,10 +6,10 @@
 
 **원하는 걸 구구절절 설명하지 마세요 — Claude Code에게 직접 시키세요.**
 
-차단된 웹페이지 검색, 어떤 URL에서든 디자인 시스템 추출, 강력한 코드 리뷰, 대략적인 아이디어를 PRD로 자동 변환까지 — 이 모든 것을 Claude Code 안에서 해결하는 22개의 플러그인.
+차단된 웹페이지 검색, 어떤 URL에서든 디자인 시스템 추출, 강력한 코드 리뷰, 대략적인 아이디어를 PRD로 자동 변환까지 — 이 모든 것을 Claude Code 안에서 해결하는 23개의 플러그인.
 
 <p>
-  <a href="#-플러그인-카테고리-일람"><img src="https://img.shields.io/badge/plugins-22-6E56CF" alt="22 plugins"></a>
+  <a href="#-플러그인-카테고리-일람"><img src="https://img.shields.io/badge/plugins-23-6E56CF" alt="23 plugins"></a>
   <a href="https://docs.anthropic.com/en/docs/claude-code"><img src="https://img.shields.io/badge/platform-Claude_Code-D97757?logo=claude" alt="Claude Code"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3FB950" alt="MIT"></a>
   <a href="https://github.com/fivetaku/insane-search/stargazers"><img src="https://img.shields.io/github/stars/fivetaku/insane-search?style=flat&color=F0B72F" alt="stars"></a>
@@ -142,6 +142,10 @@ WAF, 403, CAPTCHA, 로그인 장벽에 막히면 공개 API 리더, 신디케이
 <tr>
   <td>하루 종일 사람이 고르는 일을 Jev에 넘기고 싶을 때</td>
   <td><code>golla-jev</code></td>
+</tr>
+<tr>
+  <td>Claude Code·Codex·Paseo에 흩어진 AI 코딩 세션을 Ovis나 Herdr로 모아 그대로 이어 쓰고 싶을 때</td>
+  <td><code>herdin</code></td>
 </tr>
 <tr>
   <td>피클(Pickle) 비서에게 맡길 일을 조건 정리부터 결과 확인까지 Claude Code에서 하고 싶을 때</td>
@@ -305,6 +309,10 @@ WAF, 403, CAPTCHA, 로그인 장벽에 막히면 공개 API 리더, 신디케이
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/gaseo">gaseo</a></strong></td>
   <td>지금 대화 중인 Claude Code 세션을 Paseo로 보낸다 (<code>/gaseo</code>).</td>
+</tr>
+<tr>
+  <td width="25%"><strong><a href="https://github.com/fivetaku/herdin">herdin</a></strong></td>
+  <td>Claude Code·Codex·Paseo·OMO·Grok·agy 세션을 Ovis 앱·Herdr 앱·herdr로 옮겨 같은 대화를 이어 연다 — 지금 세션 하나 또는 여럿을 골라서 (<code>/herdin</code>).</td>
 </tr>
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/oheasy">oheasy</a></strong></td>

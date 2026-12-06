@@ -7,10 +7,10 @@
 **やりたいことを説明するのはもう終わり — Claude Code に丸ごとやらせましょう。**
 
 ブロックされたサイトを突破し、あらゆる URL からデザインシステムを抜き取り、
-コードをレビューし、ざっくりしたアイデアを PRD に変える — それを全部 Claude Code の中でやる 22 個のプラグインです。
+コードをレビューし、ざっくりしたアイデアを PRD に変える — それを全部 Claude Code の中でやる 23 個のプラグインです。
 
 <p>
-  <a href="#-全プラグイン一覧カテゴリ別"><img src="https://img.shields.io/badge/plugins-22-6E56CF" alt="22個のプラグイン"></a>
+  <a href="#-全プラグイン一覧カテゴリ別"><img src="https://img.shields.io/badge/plugins-23-6E56CF" alt="23個のプラグイン"></a>
   <a href="https://docs.anthropic.com/en/docs/claude-code"><img src="https://img.shields.io/badge/platform-Claude_Code-D97757?logo=claude" alt="Claude Code"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3FB950" alt="MIT"></a>
   <a href="https://github.com/fivetaku/insane-search/stargazers"><img src="https://img.shields.io/github/stars/fivetaku/insane-search?style=flat&color=F0B72F" alt="stars"></a>
@@ -143,6 +143,10 @@ WAF、403、CAPTCHA、ログイン壁にぶつかった? パブリック API リ
 <tr>
   <td>一日中人が選んでいる仕事を Jev に任せたい</td>
   <td><code>golla-jev</code></td>
+</tr>
+<tr>
+  <td>Claude Code・Codex・Paseo に散らばった AI コーディングセッションを Ovis や Herdr に集めてそのまま続けたいとき</td>
+  <td><code>herdin</code></td>
 </tr>
 <tr>
   <td>Pickle アシスタントに任せる仕事を、条件の整理から結果の確認まで Claude Code で済ませたいとき</td>
@@ -306,6 +310,10 @@ WAF、403、CAPTCHA、ログイン壁にぶつかった? パブリック API リ
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/gaseo">gaseo</a></strong></td>
   <td>いま話している Claude Code セッションを Paseo へ送る (<code>/gaseo</code>).</td>
+</tr>
+<tr>
+  <td width="25%"><strong><a href="https://github.com/fivetaku/herdin">herdin</a></strong></td>
+  <td>Claude Code・Codex・Paseo・OMO・Grok・agy のセッションを Ovis アプリ・Herdr アプリ・herdr に移して同じ会話を再開する — いまのセッション1つ、またはまとめて選んで（<code>/herdin</code>）。</td>
 </tr>
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/oheasy">oheasy</a></strong></td>

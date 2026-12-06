@@ -336,6 +336,20 @@
         "mod",
         "korean"
       ]
+    },
+    {
+      "name": "herdin",
+      "description": "Move AI coding sessions (Claude Code, Codex, Paseo, OMO, Grok, agy) into the Ovis app, the Herdr app, or herdr in your terminal and resume the same conversation there — the session you're in (/herdin here) or many at once (/herdin).",
+      "source": "./plugins/herdin",
+      "category": "productivity",
+      "tags": [
+        "herdr",
+        "ovis",
+        "session",
+        "resume",
+        "mod",
+        "korean"
+      ]
     }
   ]
 }

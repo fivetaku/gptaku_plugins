@@ -64,3 +64,6 @@
 [submodule "plugins/oheasy"]
 	path = plugins/oheasy
 	url = https://github.com/fivetaku/oheasy.git
+[submodule "plugins/herdin"]
+	path = plugins/herdin
+	url = https://github.com/fivetaku/herdin.git
