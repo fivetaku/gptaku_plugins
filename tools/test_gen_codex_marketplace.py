@@ -42,6 +42,23 @@ def run(d, argv, ls=lambda u, r: True):
 
 
 class T(unittest.TestCase):
+    def test_claude_modules_require_codex_override(self):
+        d = make_repo(["alpha"])
+        plugin = d / "plugins/alpha"
+        (plugin / "hooks").mkdir()
+        (plugin / "hooks/hooks.json").write_text('{"modules":["./register.ts"]}')
+        with self.assertRaisesRegex(gen.GenError, "Claude modules"):
+            gen.build(d)
+        manifest = plugin / ".codex-plugin/plugin.json"
+        manifest.parent.mkdir()
+        config = {"name": "alpha", "version": "1.0.0", "hooks": {"hooks": {}}}
+        manifest.write_text(json.dumps(config))
+        self.assertEqual(gen.build(d)["plugins"][0]["source"]["ref"], "v1.0.0")
+        config["version"] = "0.9.0"
+        manifest.write_text(json.dumps(config))
+        with self.assertRaisesRegex(gen.GenError, "mismatch"):
+            gen.build(d)
+
     def test_build_shape(self):
         d = make_repo(["alpha", "core"])
         data = gen.build(d)

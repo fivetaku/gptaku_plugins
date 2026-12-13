@@ -64,6 +64,16 @@ def build(root: Path) -> dict:
         ver = json.loads(pj.read_text(encoding="utf-8")).get("version")
         if not ver:
             raise GenError(f"{name}: no version in {pj}")
+        # Codex auto-discovers Claude's modules file unless explicitly overridden.
+        hooks = root / rel / "hooks/hooks.json"
+        if hooks.is_file() and "modules" in json.loads(hooks.read_text(encoding="utf-8")):
+            manifest = root / rel / ".codex-plugin/plugin.json"
+            config = json.loads(manifest.read_text(encoding="utf-8")) if manifest.is_file() else {}
+            override = config.get("hooks")
+            if not isinstance(override, dict) or not isinstance(override.get("hooks"), dict) or "modules" in override:
+                raise GenError(f"{name}: Claude modules require an explicit Codex hooks map")
+            if config.get("name") != name or config.get("version") != ver:
+                raise GenError(f"{name}: Codex manifest name/version mismatch")
         if rel in subs:
             source = {"source": "url", "url": subs[rel], "ref": f"v{ver}"}
         else:
