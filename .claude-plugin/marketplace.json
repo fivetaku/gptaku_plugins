@@ -350,6 +350,18 @@
         "mod",
         "korean"
       ]
+    },
+    {
+      "name": "bungee",
+      "description": "Hand tasks to the official Skydive app on macOS from Claude Code — Claude writes the guide, delegates it through the Bungee CLI, and confirms the app accepted the task (/bungee). Claude Code only.",
+      "source": "./plugins/bungee",
+      "category": "productivity",
+      "tags": [
+        "skydive",
+        "delegate",
+        "macos",
+        "korean"
+      ]
     }
   ]
 }

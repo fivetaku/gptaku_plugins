@@ -7,10 +7,10 @@
 **やりたいことを説明するのはもう終わり — Claude Code に丸ごとやらせましょう。**
 
 ブロックされたサイトを突破し、あらゆる URL からデザインシステムを抜き取り、
-コードをレビューし、ざっくりしたアイデアを PRD に変える — それを全部 Claude Code の中でやる 23 個のプラグインです。
+コードをレビューし、ざっくりしたアイデアを PRD に変える — それを全部 Claude Code の中でやる 24 個のプラグインです。
 
 <p>
-  <a href="#-全プラグイン一覧カテゴリ別"><img src="https://img.shields.io/badge/plugins-23-6E56CF" alt="23個のプラグイン"></a>
+  <a href="#-全プラグイン一覧カテゴリ別"><img src="https://img.shields.io/badge/plugins-24-6E56CF" alt="24個のプラグイン"></a>
   <a href="https://docs.anthropic.com/en/docs/claude-code"><img src="https://img.shields.io/badge/platform-Claude_Code-D97757?logo=claude" alt="Claude Code"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3FB950" alt="MIT"></a>
   <a href="https://github.com/fivetaku/insane-search/stargazers"><img src="https://img.shields.io/github/stars/fivetaku/insane-search?style=flat&color=F0B72F" alt="stars"></a>
@@ -53,7 +53,7 @@ codex plugin marketplace add https://github.com/fivetaku/gptaku_plugins.git
 codex plugin add insane-search@gptaku-plugins
 ```
 
-後からの更新は `codex plugin marketplace upgrade gptaku-plugins`。Claude Code 専用の機能はいくつか Codex で動きが変わります — たとえば playmaker はサイドパネルの代わりに Web ボードを開きます。
+後からの更新は `codex plugin marketplace upgrade gptaku-plugins`。Claude Code 専用の機能はいくつか Codex で動きが変わります — たとえば playmaker はサイドパネルの代わりに Web ボードを開きます。Bungee は Claude Code 専用のため、Codex マーケットには含まれません。
 
 **はじめてですか? まずは `insane-search` から入れてください。** ほとんどのプラグインは起動中の Claude Code セッションさえあれば動きます — 一部だけ外部サービスへの接続が必要です（[信頼性とセットアップ](#-信頼性とセットアップ)を参照）。
 
@@ -153,6 +153,10 @@ WAF、403、CAPTCHA、ログイン壁にぶつかった? パブリック API リ
   <td><code>oheasy</code></td>
 </tr>
 <tr>
+  <td>Mac の公式 Skydive アプリに作業を任せ、受け付けられたかまで Claude Code で確認したいとき</td>
+  <td><code>bungee</code></td>
+</tr>
+<tr>
   <td>複数のワーカーに分割すべき大規模なビルド</td>
   <td><code>pumasi</code> または <code>kkirikkiri</code></td>
 </tr>
@@ -212,6 +216,10 @@ WAF、403、CAPTCHA、ログイン壁にぶつかった? パブリック API リ
 <tr>
   <td width="25%"><strong>Pickle アカウントのログイン</strong></td>
   <td><code>oheasy</code>（Kakao または SMS ログイン、ブラウザでクリックするだけ。非公式連携のため Pickle の規約に注意）</td>
+</tr>
+<tr>
+  <td width="25%"><strong>公式 Skydive アプリ（macOS）</strong></td>
+  <td><code>bungee</code>（Mac に公式 Skydive アプリのインストールが必要。Claude Code 専用）</td>
 </tr>
 </table>
 
@@ -318,6 +326,10 @@ WAF、403、CAPTCHA、ログイン壁にぶつかった? パブリック API リ
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/oheasy">oheasy</a></strong></td>
   <td>Oheasy — 足りない条件を Claude が短くヒアリングして Pickle アシスタントに依頼し、返信と確認リクエストをメッセンジャー風パネルに表示（<code>/oheasy</code>）。</td>
+</tr>
+<tr>
+  <td width="25%"><strong><a href="https://github.com/fivetaku/bungee">bungee</a></strong></td>
+  <td>Bungee — Claude がガイドをまとめ、Bungee CLI で macOS の公式 Skydive アプリに作業を任せ、受け付けられたかを確認（<code>/bungee</code>）。Claude Code 専用。</td>
 </tr>
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/tikeytaka">tikeytaka</a></strong></td>

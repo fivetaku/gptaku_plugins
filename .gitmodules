@@ -67,3 +67,6 @@
 [submodule "plugins/herdin"]
 	path = plugins/herdin
 	url = https://github.com/fivetaku/herdin.git
+[submodule "plugins/bungee"]
+	path = plugins/bungee
+	url = https://github.com/fivetaku/bungee.git

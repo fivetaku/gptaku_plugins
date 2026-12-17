@@ -6,10 +6,10 @@
 
 **원하는 걸 구구절절 설명하지 마세요 — Claude Code에게 직접 시키세요.**
 
-차단된 웹페이지 검색, 어떤 URL에서든 디자인 시스템 추출, 강력한 코드 리뷰, 대략적인 아이디어를 PRD로 자동 변환까지 — 이 모든 것을 Claude Code 안에서 해결하는 23개의 플러그인.
+차단된 웹페이지 검색, 어떤 URL에서든 디자인 시스템 추출, 강력한 코드 리뷰, 대략적인 아이디어를 PRD로 자동 변환까지 — 이 모든 것을 Claude Code 안에서 해결하는 24개의 플러그인.
 
 <p>
-  <a href="#-플러그인-카테고리-일람"><img src="https://img.shields.io/badge/plugins-23-6E56CF" alt="23 plugins"></a>
+  <a href="#-플러그인-카테고리-일람"><img src="https://img.shields.io/badge/plugins-24-6E56CF" alt="24 plugins"></a>
   <a href="https://docs.anthropic.com/en/docs/claude-code"><img src="https://img.shields.io/badge/platform-Claude_Code-D97757?logo=claude" alt="Claude Code"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3FB950" alt="MIT"></a>
   <a href="https://github.com/fivetaku/insane-search/stargazers"><img src="https://img.shields.io/github/stars/fivetaku/insane-search?style=flat&color=F0B72F" alt="stars"></a>
@@ -52,7 +52,7 @@ codex plugin marketplace add https://github.com/fivetaku/gptaku_plugins.git
 codex plugin add insane-search@gptaku-plugins
 ```
 
-나중에 업데이트는 `codex plugin marketplace upgrade gptaku-plugins`. Claude Code 전용 기능 몇 가지는 Codex에서 다르게 동작합니다 — 예를 들어 playmaker는 옆 패널 대신 웹 보드를 엽니다.
+나중에 업데이트는 `codex plugin marketplace upgrade gptaku-plugins`. Claude Code 전용 기능 몇 가지는 Codex에서 다르게 동작합니다 — 예를 들어 playmaker는 옆 패널 대신 웹 보드를 엽니다. 번지(bungee)는 Claude Code 전용이라 Codex 마켓에는 포함되지 않습니다.
 
 **처음 방문하셨나요? `insane-search`부터 설치해 보세요.** 대부분의 플러그인은 추가 설정 없이 바로 작동하지만, 일부 플러그인은 외부 서비스 인증이 필요합니다 ([인증 및 설정 섹션 참고](#-인증-및-설정-보안--자격-증명)).
 
@@ -152,6 +152,10 @@ WAF, 403, CAPTCHA, 로그인 장벽에 막히면 공개 API 리더, 신디케이
   <td><code>oheasy</code></td>
 </tr>
 <tr>
+  <td>맥의 공식 Skydive 앱에 일을 맡기고, 작업이 접수됐는지까지 Claude Code에서 확인하고 싶을 때</td>
+  <td><code>bungee</code></td>
+</tr>
+<tr>
   <td>대규모 개발 작업을 여러 워커로 나누어 동시 실행하고 싶을 때</td>
   <td><code>pumasi</code> 또는 <code>kkirikkiri</code></td>
 </tr>
@@ -211,6 +215,10 @@ WAF, 403, CAPTCHA, 로그인 장벽에 막히면 공개 API 리더, 신디케이
 <tr>
   <td width="25%"><strong>피클 계정 로그인</strong></td>
   <td><code>oheasy</code> (카카오 또는 문자 로그인, 브라우저 클릭만. 비공식 연동이라 피클 약관 주의)</td>
+</tr>
+<tr>
+  <td width="25%"><strong>공식 Skydive 앱 (macOS)</strong></td>
+  <td><code>bungee</code> (맥에 공식 Skydive 앱이 설치돼 있어야 함. Claude Code 전용)</td>
 </tr>
 </table>
 
@@ -317,6 +325,10 @@ WAF, 403, CAPTCHA, 로그인 장벽에 막히면 공개 API 리더, 신디케이
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/oheasy">oheasy</a></strong></td>
   <td>오이지 — 피클(Pickle)에게 맡길 일을 Claude가 짧게 인터뷰해 정리해 보내고, 답과 확인 요청을 메신저 패널로 보여 준다 (<code>/oheasy</code>).</td>
+</tr>
+<tr>
+  <td width="25%"><strong><a href="https://github.com/fivetaku/bungee">bungee</a></strong></td>
+  <td>번지 — Claude가 가이드를 정리해 번지 CLI로 macOS 공식 Skydive 앱에 일을 맡기고, 작업이 접수됐는지 확인한다 (<code>/bungee</code>). Claude Code 전용.</td>
 </tr>
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/tikeytaka">tikeytaka</a></strong></td>

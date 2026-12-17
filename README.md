@@ -6,11 +6,11 @@ English | [한국어](README.ko.md) | [中文](README.zh.md) | [日本語](READM
 
 **Stop explaining what you want — let Claude Code do it.**
 
-23 plugins that search blocked sites, rip design systems from any URL,
+24 plugins that search blocked sites, rip design systems from any URL,
 review your code, and turn rough ideas into PRDs — all inside Claude Code.
 
 <p>
-  <a href="#-all-plugins-by-category"><img src="https://img.shields.io/badge/plugins-23-6E56CF" alt="23 plugins"></a>
+  <a href="#-all-plugins-by-category"><img src="https://img.shields.io/badge/plugins-24-6E56CF" alt="24 plugins"></a>
   <a href="https://docs.anthropic.com/en/docs/claude-code"><img src="https://img.shields.io/badge/platform-Claude_Code-D97757?logo=claude" alt="Claude Code"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3FB950" alt="MIT"></a>
   <a href="https://github.com/fivetaku/insane-search/stargazers"><img src="https://img.shields.io/github/stars/fivetaku/insane-search?style=flat&color=F0B72F" alt="stars"></a>
@@ -53,7 +53,7 @@ codex plugin marketplace add https://github.com/fivetaku/gptaku_plugins.git
 codex plugin add insane-search@gptaku-plugins
 ```
 
-Update later with `codex plugin marketplace upgrade gptaku-plugins`. A few Claude Code-only pieces work differently in Codex — for example playmaker opens a web board instead of a side panel.
+Update later with `codex plugin marketplace upgrade gptaku-plugins`. A few Claude Code-only pieces work differently in Codex — for example playmaker opens a web board instead of a side panel. Bungee is Claude Code only and is not part of the Codex marketplace.
 
 **New here? Install `insane-search` first.** Most plugins need only a running Claude Code session — a few connect an external service ([see Trust & setup](#-trust--setup)).
 
@@ -153,6 +153,10 @@ A 7-phase pipeline: it scopes the question, spawns specialized research agents, 
   <td><code>oheasy</code></td>
 </tr>
 <tr>
+  <td>You want to hand a task to the official Skydive app on your Mac and have Claude Code confirm it was accepted</td>
+  <td><code>bungee</code></td>
+</tr>
+<tr>
   <td>A large build that should be split across workers</td>
   <td><code>pumasi</code> or <code>kkirikkiri</code></td>
 </tr>
@@ -216,6 +220,10 @@ Most plugins need only a running Claude Code session — **no additional API key
 <tr>
   <td width="25%"><strong>Pickle account login</strong></td>
   <td><code>oheasy</code> (Kakao or SMS sign-in, just a browser click; unofficial integration, mind Pickle's terms)</td>
+</tr>
+<tr>
+  <td width="25%"><strong>Official Skydive app (macOS)</strong></td>
+  <td><code>bungee</code> (the official Skydive app must be installed on your Mac; Claude Code only)</td>
 </tr>
 </table>
 
@@ -322,6 +330,10 @@ All plugins are open source. Every submodule README lists its exact command boun
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/oheasy">oheasy</a></strong></td>
   <td>Oheasy — Claude interviews you for the missing details, sends the task to your Pickle assistant, and shows replies and approval requests in a messenger-style pane (<code>/oheasy</code>).</td>
+</tr>
+<tr>
+  <td width="25%"><strong><a href="https://github.com/fivetaku/bungee">bungee</a></strong></td>
+  <td>Bungee — Claude writes the guide, delegates the task to the official Skydive app on macOS through the Bungee CLI, and confirms it was accepted (<code>/bungee</code>). Claude Code only.</td>
 </tr>
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/tikeytaka">tikeytaka</a></strong></td>

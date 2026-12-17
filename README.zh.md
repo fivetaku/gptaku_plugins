@@ -6,11 +6,11 @@
 
 **别再费口舌解释你想要什么——让 Claude Code 直接搞定。**
 
-23 个插件：搜索被封锁的网站、从任意 URL 扒下设计系统、
+24 个插件：搜索被封锁的网站、从任意 URL 扒下设计系统、
 审查你的代码、把粗糙的想法变成 PRD——全部在 Claude Code 里完成。
 
 <p>
-  <a href="#-全部插件按分类"><img src="https://img.shields.io/badge/plugins-23-6E56CF" alt="23 个插件"></a>
+  <a href="#-全部插件按分类"><img src="https://img.shields.io/badge/plugins-24-6E56CF" alt="24 个插件"></a>
   <a href="https://docs.anthropic.com/en/docs/claude-code"><img src="https://img.shields.io/badge/platform-Claude_Code-D97757?logo=claude" alt="Claude Code"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-3FB950" alt="MIT"></a>
   <a href="https://github.com/fivetaku/insane-search/stargazers"><img src="https://img.shields.io/github/stars/fivetaku/insane-search?style=flat&color=F0B72F" alt="stars"></a>
@@ -53,7 +53,7 @@ codex plugin marketplace add https://github.com/fivetaku/gptaku_plugins.git
 codex plugin add insane-search@gptaku-plugins
 ```
 
-之后更新用 `codex plugin marketplace upgrade gptaku-plugins`。少数 Claude Code 专属功能在 Codex 里表现不同——例如 playmaker 打开的是网页看板，而不是侧边面板。
+之后更新用 `codex plugin marketplace upgrade gptaku-plugins`。少数 Claude Code 专属功能在 Codex 里表现不同——例如 playmaker 打开的是网页看板，而不是侧边面板。Bungee 仅限 Claude Code，不包含在 Codex 市场中。
 
 **第一次来？先装 `insane-search`。** 大多数插件只需要一个正在运行的 Claude Code 会话——少数几个要接外部服务（[详见信任与配置](#-信任与配置)）。
 
@@ -153,6 +153,10 @@ codex plugin add insane-search@gptaku-plugins
   <td><code>oheasy</code></td>
 </tr>
 <tr>
+  <td>想把任务交给 Mac 上的官方 Skydive 应用，并在 Claude Code 里确认任务已被接收</td>
+  <td><code>bungee</code></td>
+</tr>
+<tr>
   <td>一个该拆给多个工人并行的大型构建</td>
   <td><code>pumasi</code> 或 <code>kkirikkiri</code></td>
 </tr>
@@ -212,6 +216,10 @@ codex plugin add insane-search@gptaku-plugins
 <tr>
   <td width="25%"><strong>Pickle 账号登录</strong></td>
   <td><code>oheasy</code>（Kakao 或短信登录，只需在浏览器点一下；非官方集成，请注意 Pickle 条款）</td>
+</tr>
+<tr>
+  <td width="25%"><strong>官方 Skydive 应用（macOS）</strong></td>
+  <td><code>bungee</code>（Mac 上需安装官方 Skydive 应用；仅限 Claude Code）</td>
 </tr>
 </table>
 
@@ -318,6 +326,10 @@ codex plugin add insane-search@gptaku-plugins
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/oheasy">oheasy</a></strong></td>
   <td>Oheasy — Claude 先简短询问补全缺失的条件，再把任务交给你的 Pickle 助理，并用聊天式面板展示回复和确认请求（<code>/oheasy</code>）。</td>
+</tr>
+<tr>
+  <td width="25%"><strong><a href="https://github.com/fivetaku/bungee">bungee</a></strong></td>
+  <td>Bungee — Claude 先整理好指南，通过 Bungee CLI 把任务委托给 macOS 官方 Skydive 应用，并确认任务已被接收（<code>/bungee</code>）。仅限 Claude Code。</td>
 </tr>
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/tikeytaka">tikeytaka</a></strong></td>
