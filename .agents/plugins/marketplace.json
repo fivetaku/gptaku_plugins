@@ -218,7 +218,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/vibe-sunsang.git",
-        "ref": "v2.5.0"
+        "ref": "v3.0.0"
       },
       "policy": {
         "installation": "AVAILABLE",
