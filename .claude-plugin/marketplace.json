@@ -5,6 +5,9 @@
     "name": "fivetaku",
     "url": "https://github.com/fivetaku"
   },
+  "renames": {
+    "deep-research": "insane-research"
+  },
   "plugins": [
     {
       "name": "gptaku-core",

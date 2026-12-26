@@ -37,7 +37,7 @@ SEMVER_RE = re.compile(
     r"(?:-[0-9A-Za-z.-]+)?(?:\+[0-9A-Za-z.-]+)?$"
 )
 
-MARKETPLACE_TOP_KEYS = {"name", "description", "owner", "plugins", "metadata", "$schema"}
+MARKETPLACE_TOP_KEYS = {"name", "description", "owner", "plugins", "metadata", "renames", "$schema"}
 MARKETPLACE_TOP_REQUIRED = {"name", "owner", "plugins"}
 ENTRY_KEYS = {"name", "description", "source", "category", "tags", "strict"}
 ENTRY_REQUIRED = {"name", "source"}
@@ -254,6 +254,17 @@ def main():
             fail(f"marketplace entry `{name}`: 이름 중복")
         seen.add(name)
         versions[name] = validate_plugin_manifest(name, e["source"])
+
+    # 옛 이름 → 지금 이름. 옛 이름으로 설치한 사람의 Claude Code가 이것을 보고 새 이름으로 옮긴다
+    renames = market.get("renames", {})
+    if not isinstance(renames, dict):
+        fail("marketplace.json: `renames` 는 {옛 이름: 지금 이름} 객체여야 함")
+        renames = {}
+    for old, new in renames.items():
+        if old in seen:
+            fail(f"marketplace.json: renames `{old}` 는 아직 등재된 이름")
+        if not isinstance(new, str) or new not in seen:
+            fail(f"marketplace.json: renames `{old}` 가 등재되지 않은 이름 {new!r} 를 가리킴")
 
     # 6. tracked plugins/* 디렉토리 중 마켓 미등재 (gitignored 제외)
     plugins_root = os.path.join(ROOT, "plugins")

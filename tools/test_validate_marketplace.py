@@ -210,6 +210,15 @@ class MarketplaceSourceTests(unittest.TestCase):
         _ = manifest.write_text(json.dumps({"name": "demo"}), encoding="utf-8")
         self.assert_cli_status(1)
 
+    def test_renames_must_lead_from_an_unlisted_name_to_a_listed_one(self) -> None:
+        marketplace = self.root / ".claude-plugin/marketplace.json"
+        base = json.loads(marketplace.read_text(encoding="utf-8"))
+        for renames, expected in (({"old-demo": "demo"}, 0), ({}, 0), ({"old-demo": "gone"}, 1),
+                                  ({"demo": "demo"}, 1), ({"old-demo": None}, 1), (["old-demo"], 1)):
+            with self.subTest(renames=renames):
+                _ = marketplace.write_text(json.dumps({**base, "renames": renames}), encoding="utf-8")
+                self.assert_cli_status(expected)
+
 
 if __name__ == "__main__":
     _ = unittest.main()
