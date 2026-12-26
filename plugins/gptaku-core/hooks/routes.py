@@ -129,8 +129,9 @@ def _valid(r, user=False):
 
 def load_routes(include_user=True):
     """플러그인 라우트가 먼저다. 사용자 파일에 같은 스킬이 있으면 플러그인 쪽을 쓴다.
+    한 파일 안에서 같은 스킬을 조건을 나눠 여러 줄로 적은 것은 모두 쓴다(insane-design의 개편·분석).
     include_user=False는 SessionStart 안내용 — 사용자 라우트는 요청마다 router.py가 지목한다."""
-    routes, seen = [], set()
+    routes, seen = [], {}
     sources = [(os.path.join(d, "routing.json"), False) for d in plugin_dirs()]
     if include_user:
         sources.append((USER_ROUTES, True))
@@ -144,8 +145,7 @@ def load_routes(include_user=True):
             if not _valid(r, user):
                 sys.stderr.write(f"gptaku-core: {path}의 잘못된 라우트를 건너뜀\n")
                 continue
-            if r["skill"] not in seen:
-                seen.add(r["skill"])
+            if seen.setdefault(r["skill"], path) == path:
                 routes.append(r)
     return routes
 
@@ -367,6 +367,7 @@ def match(prompt, routes):
                     key=lambda x: (x[0], x[1]), reverse=True)
     if not ranked or ranked[0][0] <= 0:
         return None
-    if len(ranked) > 1 and ranked[1][0] > 0 and (ranked[0][0], ranked[0][1]) == (ranked[1][0], ranked[1][1]):
+    rival = next((x for x in ranked[1:] if x[2]["skill"] != ranked[0][2]["skill"]), None)  # 같은 스킬끼리는 겨루지 않는다
+    if rival and rival[0] > 0 and (ranked[0][0], ranked[0][1]) == (rival[0], rival[1]):
         return None  # 의미로 가를 수 없는 동점은 파일 순서로 정하지 않고 지목을 포기한다
     return ranked[0][2]

@@ -58,6 +58,16 @@ class RoutesTest(unittest.TestCase):
         b = {"skill": "p:b", "when": "b", "priority": 1, "keywords": ["배"]}
         self.assertIsNone(self.routes.match("사과 배 알려줘", [a, b]))
 
+    def test_two_conditions_of_one_skill_are_both_kept(self):
+        """한 안내표에 같은 스킬이 조건을 나눠 두 줄 있으면 둘 다 쓰고, 둘이 동점이어도 그 스킬을 지목한다."""
+        design = [r["when"] for r in self.table if r["skill"] == "insane-design:insane-design"]
+        self.assertEqual(len(design), 2, design)
+        a = {"skill": "p:a", "when": "a1", "priority": 1, "keywords": ["사과"]}
+        b = {"skill": "p:a", "when": "a2", "priority": 1, "keywords": ["배"]}
+        c = {"skill": "p:c", "when": "c", "priority": 1, "keywords": ["귤"]}
+        self.assertEqual(self.routes.match("사과 배 알려줘", [a, b, c])["skill"], "p:a")
+        self.assertIsNone(self.routes.match("사과 배 귤 알려줘", [a, b, c]))
+
     def test_invalid_route_is_isolated(self):
         with tempfile.TemporaryDirectory() as d:
             with open(os.path.join(d, "routing.json"), "w", encoding="utf-8") as f:

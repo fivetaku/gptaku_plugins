@@ -90,5 +90,53 @@
  "X02": {
   "expect": "none",
   "text": "품앗이 플러그인 코드 수정한 거 재검토해줘"
+ },
+ "W01": {
+  "expect": "insane-review:insane-review",
+  "text": "gpt한테 이 디자인 시스템 리뷰 받아줘"
+ },
+ "W02": {
+  "expect": "insane-search:insane-search",
+  "text": "디자인 시스템 설명하는 유튜브 영상 자막 뽑아줘"
+ },
+ "W03": {
+  "expect": "sangse:sangse",
+  "text": "우리 디자인 시스템에 맞춰 상세페이지 만들어줘"
+ },
+ "W04": {
+  "expect": "insane-design:insane-design",
+  "text": "https://stripe.com 디자인 토큰 뽑아줘"
+ },
+ "W05": {
+  "expect": "none",
+  "text": "디자인 시스템 발표 자료에 넣을 문장 세 개만 써줘"
+ },
+ "W06": {
+  "expect": "herdin:here",
+  "text": "지금 Paseo에 있는 이 세션 herdin here로 옮겨줘"
+ },
+ "W07": {
+  "expect": "gaseo:gaseo",
+  "text": "이 세션 Paseo 앱에 등록해서 이어서 하게 해줘"
+ },
+ "W08": {
+  "expect": "insane-design:insane-design",
+  "text": "https://linear.app 디자인 시스템을 분석해줘"
+ },
+ "W09": {
+  "expect": "skillers-suda:skillers-suda",
+  "text": "디자인 시스템 추출하는 스킬 만들어줘"
+ },
+ "W10": {
+  "expect": "insane-review:insane-review",
+  "text": "API 디자인을 분석해서 GPT Pro한테 리뷰 맡겨줘"
+ },
+ "W11": {
+  "expect": "herdin:here",
+  "text": "Paseo에 있는 이 세션 옮겨줘"
+ },
+ "W12": {
+  "expect": "none",
+  "text": "이 세션 Paseo로 옮겨줘"
  }
 }

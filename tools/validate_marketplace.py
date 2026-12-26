@@ -46,7 +46,9 @@ OWNER_KEYS = {"name", "url", "email"}
 PLUGIN_KEYS = {
     "$schema", "name", "version", "description", "author", "license",
     "keywords", "homepage", "repository", "category", "tags",
-    "commands", "skills", "agents", "hooks", "mcpServers", "dependencies",
+    "commands", "skills", "agents", "hooks", "mcpServers",
+    "dependencies",          # 짝 플러그인. 하나라도 없으면 이 플러그인이 실리지 않는다
+    "optionalDependencies",  # 함께 깔리지만 없어도 실린다 (Claude Code 2.1.331부터, 그 전 판은 무시)
     "types",  # mod 플러그인의 $.state 타입 계약 (claude plugin validate가 받는 키)
 }
 PLUGIN_REQUIRED = {"name", "version", "description", "author", "license"}

@@ -10,7 +10,7 @@
         "source": "git-subdir",
         "url": "https://github.com/fivetaku/gptaku_plugins.git",
         "path": "plugins/gptaku-core",
-        "ref": "gptaku-core--v0.3.1"
+        "ref": "gptaku-core--v0.3.2"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -23,7 +23,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/docs-guide.git",
-        "ref": "v1.6.0"
+        "ref": "v1.6.1"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -36,7 +36,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/git-teacher.git",
-        "ref": "v1.7.0"
+        "ref": "v1.7.1"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -49,7 +49,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/insane-research.git",
-        "ref": "v2.14.0"
+        "ref": "v2.14.1"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -62,7 +62,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/insane-search.git",
-        "ref": "v0.19.1"
+        "ref": "v0.19.2"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -75,7 +75,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/pumasi.git",
-        "ref": "v1.26.1"
+        "ref": "v1.26.3"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -88,7 +88,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/skillers-suda.git",
-        "ref": "v1.6.2"
+        "ref": "v1.6.3"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -101,7 +101,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/nopal.git",
-        "ref": "v0.8.0"
+        "ref": "v0.8.1"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -114,7 +114,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/insane-review.git",
-        "ref": "v0.9.1"
+        "ref": "v0.10.1"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -127,7 +127,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/golla-jev.git",
-        "ref": "v0.2.0"
+        "ref": "v0.2.1"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -140,7 +140,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/insane-loop.git",
-        "ref": "v0.5.2"
+        "ref": "v0.5.3"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -153,7 +153,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/sangse.git",
-        "ref": "v0.10.0"
+        "ref": "v0.10.1"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -166,7 +166,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/dd.git",
-        "ref": "v0.5.0"
+        "ref": "v0.5.1"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -179,7 +179,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/show-me-the-prd.git",
-        "ref": "v0.13.0"
+        "ref": "v0.13.1"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -192,7 +192,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/insane-design.git",
-        "ref": "v0.7.0"
+        "ref": "v0.8.2"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -205,7 +205,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/goaljaby.git",
-        "ref": "v0.11.1"
+        "ref": "v0.11.2"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -218,7 +218,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/vibe-sunsang.git",
-        "ref": "v3.1.1"
+        "ref": "v3.1.2"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -244,7 +244,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/kkirikkiri.git",
-        "ref": "v0.28.2"
+        "ref": "v0.28.3"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -257,7 +257,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/gaseo.git",
-        "ref": "v0.3.0"
+        "ref": "v0.3.1"
       },
       "policy": {
         "installation": "AVAILABLE",
@@ -283,7 +283,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/tikeytaka.git",
-        "ref": "v0.8.0"
+        "ref": "v0.8.1"
       },
       "policy": {
         "installation": "AVAILABLE",

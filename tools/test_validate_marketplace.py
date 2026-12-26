@@ -210,6 +210,14 @@ class MarketplaceSourceTests(unittest.TestCase):
         _ = manifest.write_text(json.dumps({"name": "demo"}), encoding="utf-8")
         self.assert_cli_status(1)
 
+    def test_optional_dependencies_are_known_but_a_misspelled_key_is_not(self) -> None:
+        manifest = self.plugin / ".claude-plugin/plugin.json"
+        base = json.loads(manifest.read_text(encoding="utf-8"))
+        for key, expected in (("optionalDependencies", 0), ("optionalDependency", 1)):
+            with self.subTest(key=key):
+                _ = manifest.write_text(json.dumps({**base, key: ["demo-core"]}), encoding="utf-8")
+                self.assert_cli_status(expected)
+
     def test_renames_must_lead_from_an_unlisted_name_to_a_listed_one(self) -> None:
         marketplace = self.root / ".claude-plugin/marketplace.json"
         base = json.loads(marketplace.read_text(encoding="utf-8"))
