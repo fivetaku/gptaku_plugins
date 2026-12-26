@@ -6,8 +6,8 @@ Per-plugin values (PLUGIN, OWN_REPO) are read from the plugin's existing
 setup/setup.sh, so the existing file is the only per-plugin input.
 
 Safety: before overwriting, every non-comment line of the existing setup.sh must
-also appear in the rendered output. If the existing file carries logic the
-template does not have, that plugin is NOT written and is reported as
+also appear in the rendered output, or be a RETIRED line of an older template. If
+the existing file carries logic the template does not have, that plugin is NOT written and is reported as
 "custom-logic" (exit 1) -- logic is never dropped silently. Plugins whose custom
 logic is known and tracked can be listed in HOLD with a reason; they are left
 untouched and reported, but do not fail --check.
@@ -40,6 +40,13 @@ HOLD = {
     "tikeytaka": "write_project_memory() per-project memory note not in template",
 }
 
+# Lines an older template had. They are replaced by the current ones, not plugin-specific logic.
+RETIRED = {
+    "python3 - \"$CONFIG_DIR/projects\" 2>/dev/null <<'PY' || echo en",
+    "python3 - \"$KNOWN_MP\" \"$CONFIG_DIR/settings.json\" \"$MARKETPLACE_NAME\" 2>/dev/null <<'PY' || echo unknown",
+    "STATUS=$(python3 - \"$KNOWN_MP\" \"$CONFIG_DIR/settings.json\" \"$MARKETPLACE_NAME\" 2>/dev/null <<'PY' || echo error",
+}
+
 VARS = ("PLUGIN", "OWN_REPO")
 
 
@@ -69,7 +76,7 @@ def is_code(line: str) -> bool:
 
 
 def custom_lines(existing: str, rendered: str) -> list[str]:
-    have = {l.strip() for l in rendered.splitlines()}
+    have = {l.strip() for l in rendered.splitlines()} | RETIRED
     return [l for l in existing.splitlines() if is_code(l) and l.strip() not in have]
 
 
