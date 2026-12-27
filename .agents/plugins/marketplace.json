@@ -75,7 +75,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/pumasi.git",
-        "ref": "v1.26.3"
+        "ref": "v1.26.4"
       },
       "policy": {
         "installation": "AVAILABLE",
