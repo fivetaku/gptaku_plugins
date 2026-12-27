@@ -270,7 +270,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/playmaker.git",
-        "ref": "v0.3.1"
+        "ref": "v0.3.2"
       },
       "policy": {
         "installation": "AVAILABLE",
