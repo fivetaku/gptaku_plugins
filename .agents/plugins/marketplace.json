@@ -114,7 +114,7 @@
       "source": {
         "source": "url",
         "url": "https://github.com/fivetaku/insane-review.git",
-        "ref": "v0.10.1"
+        "ref": "v0.11.0"
       },
       "policy": {
         "installation": "AVAILABLE",
