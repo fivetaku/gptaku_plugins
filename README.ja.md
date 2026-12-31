@@ -273,7 +273,7 @@ WAF、403、CAPTCHA、ログイン壁にぶつかった? パブリック API リ
 </tr>
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/playmaker">playmaker</a></strong></td>
-  <td>goaljaby のゴール進行ボード — 待機・進行中・完了の作業カードを横のパネルに表示し、カードからセッションに直接指示(Paseo はウェブボード)。</td>
+  <td>goaljaby のゴール進行ボード — いま答えてほしいことと、どこまで進んだかをやさしい言葉で先に表示し、答えを押すとそのままセッションに届く。待機・進行中・完了の作業ボードは隣のタブ(Paseo と Codex はウェブボード)。</td>
 </tr>
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/insane-loop">insane-loop</a></strong></td>

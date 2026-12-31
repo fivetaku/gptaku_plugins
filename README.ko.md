@@ -272,7 +272,7 @@ WAF, 403, CAPTCHA, 로그인 장벽에 막히면 공개 API 리더, 신디케이
 </tr>
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/playmaker">playmaker</a></strong></td>
-  <td>goaljaby 골 진행 보드 — 대기·진행·완료 작업 카드를 옆 패널에, 카드를 눌러 세션에 바로 지시 (Paseo는 웹 보드).</td>
+  <td>goaljaby 골 진행 보드 — 지금 답할 부탁과 어디까지 왔는지를 쉬운 말로 먼저 보여 주고, 답은 눌러서 대화에 바로 보냄. 대기·진행·완료 작업판은 바로 옆 탭에 (Paseo·Codex는 웹 보드).</td>
 </tr>
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/insane-loop">insane-loop</a></strong></td>

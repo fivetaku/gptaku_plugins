@@ -277,7 +277,7 @@ All plugins are open source. Every submodule README lists its exact command boun
 </tr>
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/playmaker">playmaker</a></strong></td>
-  <td>Live goal board for goaljaby — waiting · doing · done task cards in a side pane; press a card to direct the session (web board for Paseo).</td>
+  <td>Live goal board for goaljaby — opens on what needs your answer in plain words and how far the goal has come; press an answer to send it to the session. The waiting · doing · done task board is one tab away (web board for Paseo and Codex).</td>
 </tr>
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/insane-loop">insane-loop</a></strong></td>

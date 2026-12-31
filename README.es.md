@@ -273,7 +273,7 @@ Todos los plugins son de código abierto. El README de cada submódulo detalla s
 </tr>
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/playmaker">playmaker</a></strong></td>
-  <td>Tablero de progreso para goaljaby — tarjetas en espera · en curso · hecho en un panel lateral; pulsa una tarjeta para dar instrucciones a la sesión (tablero web en Paseo).</td>
+  <td>Tablero de progreso para goaljaby — muestra primero, en palabras sencillas, lo que espera tu respuesta y hasta dónde ha llegado el objetivo; pulsa una respuesta y llega directamente a la sesión. El tablero de tareas (en espera · en curso · hecho) está en la pestaña de al lado (tablero web en Paseo y Codex).</td>
 </tr>
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/insane-loop">insane-loop</a></strong></td>

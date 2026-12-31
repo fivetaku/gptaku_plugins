@@ -273,7 +273,7 @@ codex plugin add insane-search@gptaku-plugins
 </tr>
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/playmaker">playmaker</a></strong></td>
-  <td>goaljaby 目标进度看板 — 侧边面板显示 等待·进行中·完成 任务卡片,点击卡片直接向会话下指令(Paseo 使用网页看板)。</td>
+  <td>goaljaby 目标进度看板 — 先用通俗的话显示需要你回答的事项和目标进展,点击答案即可直接发给会话。等待·进行中·完成 任务看板在另一个标签页(Paseo 和 Codex 使用网页看板)。</td>
 </tr>
 <tr>
   <td width="25%"><strong><a href="https://github.com/fivetaku/insane-loop">insane-loop</a></strong></td>
